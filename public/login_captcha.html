@@ -5,6 +5,7 @@
     <!-- 移动端视口设置，确保页面在不同设备上正确缩放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>登录</title>
+    <script src="./speed-insights.js" defer></script>
     <!-- 引入验证码相关的 WASM/JS 工具包（提供 wasm_bindgen 等全局对象） -->
     <script src="./verify-pkg/verifycode.js"></script>
     <style>
@@ -238,10 +239,10 @@
         const usernameInput = document.getElementById('username');
         const passwordInput = document.getElementById('password');
         const loginBtn = document.getElementById('loginBtn');
-        const captchaBox = document.getElementById('captchaBox');       // 腾讯验证码容器
-        const smsCaptcha = document.getElementById('smsCaptcha');       // 短信验证码区域
-        const smsCode = document.getElementById('smsCode');             // 短信验证码输入框
-        const smsVerifyBtn = document.getElementById('smsVerifyBtn');   // 短信验证按钮
+        const captchaBox = document.getElementById('captchaBox'); // 腾讯验证码容器
+        const smsCaptcha = document.getElementById('smsCaptcha'); // 短信验证码区域
+        const smsCode = document.getElementById('smsCode'); // 短信验证码输入框
+        const smsVerifyBtn = document.getElementById('smsVerifyBtn'); // 短信验证按钮
 
         /**
          * 动态加载外部 JS 脚本
@@ -251,8 +252,12 @@
         function loadScript(url, cb) {
           const s = document.createElement('script');
           s.src = url;
-          s.onload = function () { cb(); };
-          s.onerror = function () { cb(new Error('load failed')); };
+          s.onload = function () {
+            cb();
+          };
+          s.onerror = function () {
+            cb(new Error('load failed'));
+          };
           document.head.appendChild(s);
         }
 
@@ -282,9 +287,9 @@
 
           try {
             // 第一步：调用登录接口
-            const loginResult = await fetch(
-              `/login?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`
-            ).then(response => response.json());
+            const loginResult = await fetch(`/login?username=${encodeURIComponent(username)}&password=${encodeURIComponent(password)}`).then(
+              (response) => response.json()
+            );
 
             // status === 1 表示登录成功
             if (loginResult.status === 1) {
@@ -294,9 +299,7 @@
               // ssaCode 是服务端返回的验证事件 ID
               if (loginResult.error_code === 20028 && loginResult.ssaCode) {
                 // 第二步：获取验证详情（验证类型、腾讯验证码 appid 等）
-                const verifyInfo = await fetch(
-                  `/get/verify/info?eventid=${loginResult.ssaCode}`
-                ).then(response => response.json());
+                const verifyInfo = await fetch(`/get/verify/info?eventid=${loginResult.ssaCode}`).then((response) => response.json());
 
                 // 优先使用服务端返回的 sid/edt，否则由 WASM 本地生成
                 const sid = loginResult?.sid || eData.get_sid();
@@ -305,10 +308,10 @@
                 console.log('sid:', sid, 'edt:', edt);
                 console.log('Verify Info:', verifyInfo);
 
-                sessionid = verifyInfo.data.sessionid;   // 验证会话 ID
+                sessionid = verifyInfo.data.sessionid; // 验证会话 ID
                 const txappid = verifyInfo.data.txappid; // 腾讯验证码应用 ID
                 const business = verifyInfo.data.business; // 业务标识
-                const v_type = verifyInfo.data.v_type;     // 验证类型（23=腾讯验证码, 32=手机验证码）
+                const v_type = verifyInfo.data.v_type; // 验证类型（23=腾讯验证码, 32=手机验证码）
 
                 if (v_type === 23) {
                   // ===== 腾讯图形验证码流程（v_type=23） =====
@@ -336,24 +339,26 @@
                           // 验证通过：拼装验证数据并发送到服务端
                           // 格式：KGCodeTX|{ticket, randstr, txappid} 的 JSON 字符串
                           // KGCodeTX 是腾讯验证码的标识前缀
-                          const verifycode = 'KGCodeTX|' + JSON.stringify({
-                            ticket: res.ticket,
-                            randstr: res.randstr,
-                            txappid: appId,
-                          });
+                          const verifycode =
+                            'KGCodeTX|' +
+                            JSON.stringify({
+                              ticket: res.ticket,
+                              randstr: res.randstr,
+                              txappid: appId,
+                            });
 
                           // 第三步：将验证码结果提交到服务端进行校验
                           fetch(
                             `/verify/user/info?eventid=${loginResult.ssaCode}&v_type=${v_type}` +
-                            `&verifycode=${encodeURIComponent(verifycode)}` +
-                            `&sid=${encodeURIComponent(sid)}&edt=${encodeURIComponent(edt)}`,
+                              `&verifycode=${encodeURIComponent(verifycode)}` +
+                              `&sid=${encodeURIComponent(sid)}&edt=${encodeURIComponent(edt)}`,
                             { method: 'GET' }
                           )
-                            .then(response => response.json())
-                            .then(data => {
+                            .then((response) => response.json())
+                            .then((data) => {
                               console.log('Verification Result:', data);
                             })
-                            .catch(error => {
+                            .catch((error) => {
                               console.error('Verification request failed:', error);
                               alert('验证码验证请求失败');
                             });
@@ -363,8 +368,8 @@
                         }
                       },
                       {
-                        type: '',            // 验证码类型（空字符串表示使用后台配置的默认类型）
-                        showHeader: false,   // 不显示验证码弹窗标题栏
+                        type: '', // 验证码类型（空字符串表示使用后台配置的默认类型）
+                        showHeader: false, // 不显示验证码弹窗标题栏
                         ready: function () {}, // 验证码就绪回调（当前无操作）
                       }
                     );
@@ -391,8 +396,8 @@
                       // 第三步：将手机验证码提交到服务端校验
                       const verifyResponse = await fetch(
                         `/verify/user/info?eventid=${loginResult.ssaCode}&v_type=${v_type}` +
-                        `&verifycode=${encodeURIComponent(code)}` +
-                        `&sid=${encodeURIComponent(sid)}&edt=${encodeURIComponent(edt)}`,
+                          `&verifycode=${encodeURIComponent(code)}` +
+                          `&sid=${encodeURIComponent(sid)}&edt=${encodeURIComponent(edt)}`,
                         { method: 'GET' }
                       );
                       const verifyData = await verifyResponse.json();
