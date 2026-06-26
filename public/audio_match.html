@@ -4,6 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>听歌识曲</title>
+    <script src="./speed-insights.js" defer></script>
     <style>
       * {
         margin: 0;
@@ -88,8 +89,13 @@
       }
 
       @keyframes pulse {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4); }
-        50% { box-shadow: 0 0 0 10px rgba(248, 113, 113, 0); }
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.4);
+        }
+        50% {
+          box-shadow: 0 0 0 10px rgba(248, 113, 113, 0);
+        }
       }
 
       .status {

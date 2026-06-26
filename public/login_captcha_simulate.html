@@ -5,6 +5,7 @@
     <!-- 移动端视口设置，确保页面在不同设备上正确缩放 -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>登录</title>
+    <script src="./speed-insights.js" defer></script>
     <style>
       /* ========== 全局重置样式 ========== */
       * {
@@ -230,7 +231,7 @@
        * 2. 生成随机 WebGL 指纹和模拟鼠标行为数据
        * 3. 将行为数据用 AES-128-CBC 加密得到 EDT
        * 4. 将 AES 密钥用 RSA-OAEP 加密得到 SID
-       * 5. 调用登录接口，若需要二次验证则展示验证码
+       * 5. 调用登录接口，若需要��次验证则展示验证码
        */
 
       // 从 fingerprint.js 获取生成函数
@@ -402,7 +403,7 @@
                     },
                     {
                       type: '', // 验证码类型（空字符串表示使用后台配置的默认类型）
-                      showHeader: false, // 不显示验证码弹窗标题栏
+                      showHeader: false, // ��显示验证码弹窗标题栏
                       ready: function () {}, // 验证码就绪回调（当前无操作）
                     }
                   );
@@ -411,7 +412,7 @@
                 });
               } else if (v_type === 32) {
                 // ===== 手机短信验证码流程（v_type=32） =====
-                // 隐藏腾讯验证码容器，显示短信验证码输入区域
+                // 隐藏腾讯验证码容器，显示短���验证码输入区域
                 captchaBox.style.display = 'none';
                 smsCaptcha.style.display = 'block';
                 smsCode.value = '';

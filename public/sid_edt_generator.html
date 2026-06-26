@@ -3,6 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>SID / EDT 生成器</title>
+    <script src="./speed-insights.js" defer></script>
 
     <!--
       ============================================================
@@ -199,7 +200,11 @@
 
     <style>
       /* ========== 全局重置 ========== */
-      * { margin: 0; padding: 0; box-sizing: border-box; }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
 
       /* ========== 页面主体 ========== */
       body {
@@ -209,56 +214,135 @@
       }
 
       /* ========== 容器 ========== */
-      .container { max-width: 800px; margin: 0 auto; }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+      }
 
       /* ========== 标题 ========== */
-      h2 { font-size: 20px; color: #333; margin-bottom: 20px; text-align: center; }
+      h2 {
+        font-size: 20px;
+        color: #333;
+        margin-bottom: 20px;
+        text-align: center;
+      }
 
       /* ========== 按钮 ========== */
       .btn {
-        display: block; width: 100%; padding: 12px;
-        background: #1677ff; color: #fff; border: none; border-radius: 8px;
-        font-size: 15px; cursor: pointer; margin-bottom: 8px;
+        display: block;
+        width: 100%;
+        padding: 12px;
+        background: #1677ff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-size: 15px;
+        cursor: pointer;
+        margin-bottom: 8px;
       }
-      .btn:active { opacity: 0.8; }
-      .btn-clear { background: #999; }
+      .btn:active {
+        opacity: 0.8;
+      }
+      .btn-clear {
+        background: #999;
+      }
 
       /* ========== 结果区域 ========== */
-      .result { margin-top: 16px; }
-      .field { margin-bottom: 12px; }
-      .field label { display: block; font-size: 13px; color: #666; margin-bottom: 4px; }
+      .result {
+        margin-top: 16px;
+      }
+      .field {
+        margin-bottom: 12px;
+      }
+      .field label {
+        display: block;
+        font-size: 13px;
+        color: #666;
+        margin-bottom: 4px;
+      }
       .field .val {
-        background: #fff; border: 1px solid #e0e0e0; border-radius: 6px;
-        padding: 10px 12px; font-size: 12px; color: #333;
-        word-break: break-all; font-family: monospace;
-        min-height: 40px; white-space: pre-wrap;
-        max-height: 300px; overflow-y: auto;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 6px;
+        padding: 10px 12px;
+        font-size: 12px;
+        color: #333;
+        word-break: break-all;
+        font-family: monospace;
+        min-height: 40px;
+        white-space: pre-wrap;
+        max-height: 300px;
+        overflow-y: auto;
       }
 
       /* ========== 日志区域 ========== */
-      .log-section { margin-top: 24px; }
-      .log-section h3 { font-size: 15px; color: #333; margin-bottom: 8px; }
+      .log-section {
+        margin-top: 24px;
+      }
+      .log-section h3 {
+        font-size: 15px;
+        color: #333;
+        margin-bottom: 8px;
+      }
       .log-entry {
-        background: #fff; border: 1px solid #e0e0e0; border-radius: 8px;
-        padding: 12px; margin-bottom: 8px; font-size: 12px; font-family: monospace;
+        background: #fff;
+        border: 1px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 12px;
+        margin-bottom: 8px;
+        font-size: 12px;
+        font-family: monospace;
       }
       .log-entry .op {
-        display: inline-block; padding: 2px 8px; border-radius: 4px;
-        font-weight: 600; font-size: 11px; margin-bottom: 6px;
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-weight: 600;
+        font-size: 11px;
+        margin-bottom: 6px;
       }
 
       /* 日志条目类型颜色 */
-      .op-encrypt { background: #fff2f0; color: #ff4d4f; }
-      .op-importKey { background: #e6f4ff; color: #1677ff; }
-      .op-decrypt { background: #f6ffed; color: #52c41a; }
-      .op-generateKey { background: #fffbe6; color: #faad14; }
-      .op-sign { background: #f9f0ff; color: #722ed1; }
-      .op-getRandomValues { background: #f5f5f5; color: #666; }
+      .op-encrypt {
+        background: #fff2f0;
+        color: #ff4d4f;
+      }
+      .op-importKey {
+        background: #e6f4ff;
+        color: #1677ff;
+      }
+      .op-decrypt {
+        background: #f6ffed;
+        color: #52c41a;
+      }
+      .op-generateKey {
+        background: #fffbe6;
+        color: #faad14;
+      }
+      .op-sign {
+        background: #f9f0ff;
+        color: #722ed1;
+      }
+      .op-getRandomValues {
+        background: #f5f5f5;
+        color: #666;
+      }
 
       /* 日志行 */
-      .log-row { display: flex; gap: 8px; margin-bottom: 3px; }
-      .log-label { color: #999; min-width: 100px; flex-shrink: 0; }
-      .log-value { color: #333; word-break: break-all; }
+      .log-row {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 3px;
+      }
+      .log-label {
+        color: #999;
+        min-width: 100px;
+        flex-shrink: 0;
+      }
+      .log-value {
+        color: #333;
+        word-break: break-all;
+      }
     </style>
   </head>
   <body>
@@ -305,9 +389,9 @@
        */
       (async () => {
         // ========== DOM 元素引用 ==========
-        const btn = document.getElementById('generate');        // 生成按钮
-        const outSid = document.getElementById('outSid');       // sid 输出区域
-        const outEdt = document.getElementById('outEdt');       // edt 输出区域
+        const btn = document.getElementById('generate'); // 生成按钮
+        const outSid = document.getElementById('outSid'); // sid 输出区域
+        const outEdt = document.getElementById('outEdt'); // edt 输出区域
         const logContainer = document.getElementById('logContainer'); // 日志容器
 
         /**
